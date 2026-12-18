@@ -6,14 +6,20 @@ tests.
 
 ## File naming
 
+Follow the repository-wide convention defined in
+[`test/regression/FIXTURES.md`](../../FIXTURES.md):
+
 ```
-<scenario>_<issue-or-pr-slug>.registry.json   # full snapshot registry
-<scenario>_<issue-or-pr-slug>.ledger.json     # flat ledger-entries map
+replay_<scenario-slug>_<issue-or-pr-slug>.registry.json   # full snapshot registry
+replay_<scenario-slug>_<issue-or-pr-slug>.ledger.json     # flat ledger-entries map
 ```
 
+The `<issue-or-pr-slug>` must end in digits with no separator (`issue234`,
+`pr319`, not `issue-234`).
+
 Examples:
-- `budget_exhaustion_cpu_issue234.registry.json`
-- `empty_footprint_edge_case.ledger.json`
+- `replay_budget_exhausted_issue319.registry.json`
+- `replay_empty_footprint_edge_case_issue401.ledger.json`
 
 ## Rules
 
@@ -22,3 +28,5 @@ Examples:
 - Registry files must pass `replay.VerifyIntegrity()` (integrity hash must
   match content) or they will cause spurious test failures.
 - Do not include real contract bytecode or production ledger state.
+- Every fixture filename must contain `issue<N>` or `pr<N>` (digits only,
+  no separator) to pass `scripts/index_regression_fixtures.sh --check-only`.
